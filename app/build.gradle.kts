@@ -40,7 +40,7 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "org.polymorphicshade.tubular"
-        resValue("string", "app_name", "Tubular")
+        resValue("string", "app_name", "CGFSTube")
         minSdk = 21
         targetSdk = 35
 
@@ -66,17 +66,17 @@ configure<ApplicationExtension> {
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 // default values when branch name could not be determined or is master or dev
                 applicationIdSuffix = ".debug"
-                resValue("string", "app_name", "Tubular Debug")
+                resValue("string", "app_name", "CGFSTube Debug")
             } else {
                 applicationIdSuffix = ".debug.$normalizedWorkingBranch"
-                resValue("string", "app_name", "Tubular $workingBranch")
+                resValue("string", "app_name", "CGFSTube $workingBranch")
             }
         }
 
         release {
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "Tubular $suffix")
+                resValue("string", "app_name", "CGFSTube $suffix")
             }
             isMinifyEnabled = true
             isShrinkResources = true
